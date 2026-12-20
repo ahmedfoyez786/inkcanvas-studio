@@ -1059,7 +1059,8 @@
 
       function positionPopover(pop, anchor) {
         const rect = anchor.getBoundingClientRect();
-        const left = Math.min(window.innerWidth - 272, Math.max(12, rect.left));
+        const popW = Math.min(260, window.innerWidth - 24);
+        const left = Math.min(window.innerWidth - popW - 12, Math.max(12, rect.left));
         pop.style.left = left + 'px';
         pop.style.top = (rect.bottom + 8) + 'px';
       }
@@ -10662,6 +10663,7 @@
       });
 
       async function init() {
+        if (window.innerWidth <= 860 && el.sidebar) el.sidebar.classList.add('collapsed');
         db = await openDB();
         const savedPens = await dbGetSetting('pens', null);
         if (Array.isArray(savedPens) && savedPens.length > 0) {
@@ -10736,7 +10738,7 @@
       const VERSION_CACHE_KEY = 'goatnote_latest_release_cache';
       const appVersionBadge = document.getElementById('appVersionBadge');
       let latestReleaseInfo = {
-        version: 'v1.3.1',
+        version: 'v1.4.0',
         date: 'Dec 19, 2026',
         details: []
       };

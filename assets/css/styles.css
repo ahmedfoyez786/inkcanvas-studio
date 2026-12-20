@@ -1506,3 +1506,148 @@ input[type="range"] {
 .version-badge:hover {
   border-color: var(--accent);
 }
+
+/* =====================================================================
+   Responsive layout — tablet, phone, small phone, landscape phone
+   Desktop (>1100px) keeps the original layout untouched.
+   ===================================================================== */
+
+/* Use the dynamic viewport height so mobile browser chrome
+   (address bar show/hide) does not crop the canvas or toolbars. */
+html, body { height: 100dvh; }
+.app-shell { height: 100dvh; }
+
+/* Popovers, menus, editors and toasts must never exceed the screen. */
+.popover {
+  width: min(260px, calc(100vw - 24px));
+  max-height: calc(100dvh - 116px);
+  overflow-y: auto;
+}
+.context-menu { max-width: calc(100vw - 16px); }
+.floating-editor { max-width: calc(100vw - 24px); }
+.floating-editor textarea { min-width: min(220px, calc(100vw - 64px)); }
+.latex-box-wrap textarea { min-width: min(260px, calc(100vw - 64px)); }
+.selection-bar {
+  max-width: calc(100vw - 16px);
+  justify-content: center;
+}
+.toast {
+  max-width: calc(100vw - 32px);
+  white-space: normal;
+  text-align: center;
+}
+
+/* --- Tablet / small laptop --- */
+@media (max-width: 1100px) {
+  .topbar { padding: 0 8px; gap: 6px; }
+  .geometry-toolbar { padding: 0 8px; justify-content: flex-start; }
+  .sidebar { width: 224px; }
+  .sidebar.collapsed { margin-left: -224px; }
+  .layers-sidebar { width: 208px; }
+  .layers-sidebar.collapsed { margin-right: -208px; }
+  .note-title-input { width: 100px; }
+}
+
+/* --- Small tablet / large phone: two-row top bar, overlay sidebars --- */
+@media (max-width: 860px) {
+  .topbar {
+    height: auto;
+    min-height: 54px;
+    flex-wrap: wrap;
+    padding: 6px 8px;
+    padding-top: calc(6px + env(safe-area-inset-top, 0px));
+    row-gap: 4px;
+  }
+  .topbar-left { order: 1; }
+  .topbar-right { order: 2; margin-left: auto; }
+  .topbar-center {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+    padding: 2px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .geometry-toolbar {
+    justify-content: flex-start;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Sidebars become slide-over panels so the canvas keeps full width. */
+  .sidebar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(300px, 86vw);
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar.collapsed { margin-left: min(-300px, -86vw); }
+  .layers-sidebar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: min(280px, 86vw);
+    box-shadow: var(--shadow-lg);
+  }
+  .layers-sidebar.collapsed { margin-right: min(-280px, -86vw); }
+  .selection-bar { top: 156px; }
+  .page-scroll-area { padding: 16px 10px 72px; }
+}
+
+/* --- Phone: comfortable touch targets, compact chrome --- */
+@media (max-width: 640px) {
+  .btn { height: 40px; }
+  .btn-icon { width: 40px; }
+  .geo-btn { width: 40px; height: 40px; }
+  .geo-arrow-opt { width: 36px; height: 34px; }
+  .pen-btn { height: 40px; padding: 0 10px; }
+  .geometry-toolbar { height: 52px; gap: 4px; }
+  .geo-sides-wrap, .geo-arrow-mode-wrap { height: 40px; }
+  .mode-badge { font-size: 10px; padding: 3px 6px; }
+  .version-badge { height: 22px; padding: 0 7px; font-size: 10px; }
+  .note-title-input { width: 92px; min-width: 64px; }
+  .sidebar-footer .btn { height: 40px; }
+  .note-item, .tree-row, .layer-item { padding-top: 10px; padding-bottom: 10px; }
+  .layer-eye-btn { width: 30px; height: 30px; }
+  .floating-controls {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+  }
+  .floating-controls .btn { height: 36px !important; }
+  .modal-backdrop { padding: 10px; }
+  .modal { padding: 16px; max-height: calc(100dvh - 20px); }
+  .splash-logo-wrap, .splash-logo { width: 88px; height: 88px; }
+  /* Prevent iOS Safari auto-zoom when focusing inputs. */
+  input, textarea, select { font-size: 16px; }
+  .input-text, .select-input { height: 40px; }
+}
+
+/* --- Small phone --- */
+@media (max-width: 420px) {
+  .topbar { padding-left: 6px; padding-right: 6px; }
+  .mode-cards, .two-col { grid-template-columns: 1fr; }
+  .modal-footer { flex-wrap: wrap; }
+  .modal-footer .btn { flex: 1; }
+  .swatches-grid { grid-template-columns: repeat(7, 1fr); }
+  .swatch-opt { width: 28px; height: 28px; }
+  .zoom-label { min-width: 38px; }
+}
+
+/* --- Landscape phone: reclaim vertical space for the canvas --- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .topbar { min-height: 46px; padding-top: 3px; padding-bottom: 3px; }
+  .geometry-toolbar { height: 42px; }
+  .btn, .pen-btn, .geo-btn { height: 34px; }
+  .geo-btn { width: 36px; }
+  .splash-logo-wrap, .splash-logo { width: 64px; height: 64px; }
+  .splash-title { font-size: 22px; }
+  #appSplash { gap: 10px; }
+  .selection-bar { top: 96px; }
+}
+
+/* Very small phones: keep the top bar to two rows. */
+@media (max-width: 420px) {
+  .btn-icon { width: 36px; }
+  .topbar-left, .topbar-right { gap: 2px; }
+  .version-badge { display: none; }
+}

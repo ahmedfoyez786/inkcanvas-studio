@@ -43,7 +43,7 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-For the best experience use a desktop Chromium browser (Chrome/Edge), especially for local folder sync. The layout is tuned for desktop; phones and tablets may feel cramped.
+The layout is responsive: phones get a two-row toolbar, slide-over explorer, and larger touch targets; tablets and desktops keep the full workspace. For local folder sync, use a desktop Chromium browser (Chrome/Edge), as mobile browsers do not support direct folder access.
 
 ## Privacy
 
