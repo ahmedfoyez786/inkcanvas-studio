@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="InkCanvas Studio logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17243b"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="hornGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App tile background -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bgGrad)"/>
+  <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="27.25" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Subtle drafting compass arc -->
+  <circle cx="64" cy="66" r="36" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.25" stroke-dasharray="3 4"/>
+
+  <!-- Left & right swept goat horns (symmetric about x=64) -->
+  <path d="M53 45 C47 30, 34 25, 22 30 C32 34, 41 42, 46 56 Z" fill="url(#hornGrad)"/>
+  <path d="M75 45 C81 30, 94 25, 106 30 C96 34, 87 42, 82 56 Z" fill="url(#hornGrad)"/>
+
+  <!-- Central drafting nib / angular goat head -->
+  <path d="M64 41 L84 55 L64 102 L44 55 Z" fill="url(#accentGrad)"/>
+
+  <!-- Subtle faceted shading on right half for 3D crispness -->
+  <path d="M64 41 L84 55 L64 102 Z" fill="#0c4a6e" fill-opacity="0.22"/>
+
+  <!-- Nib slit & compass pivot node -->
+  <line x1="64" y1="73" x2="64" y2="100" stroke="#0b1120" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="64" cy="67" r="6" fill="#0b1120"/>
+  <circle cx="64" cy="67" r="2.2" fill="#7dd3fc"/>
+
+  <!-- Minimal top ridge highlight -->
+  <path d="M52 53 L64 45 L76 53" fill="none" stroke="#e0f2fe" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
