@@ -1651,3 +1651,11 @@ html, body { height: 100dvh; }
   .topbar-left, .topbar-right { gap: 2px; }
   .version-badge { display: none; }
 }
+
+
+/* User guide pill (next to version badge) */
+.guide-badge{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.14);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap;text-decoration:none;cursor:pointer}
+.guide-badge:hover{border-color:var(--accent);background:rgba(56,189,248,.22)}
+.guide-badge-icon{display:none}
+@media (max-width:640px){.guide-badge{height:22px;padding:0 8px;font-size:10px}}
+@media (max-width:420px){.guide-badge-label{display:none}.guide-badge-icon{display:inline;font-size:12px}.guide-badge{padding:0 9px}}

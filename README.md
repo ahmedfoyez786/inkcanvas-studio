@@ -3,6 +3,7 @@
 An offline-first handwriting, geometry, math, and PDF-annotation canvas for students, engineers, and teachers. It runs entirely in the browser — no account, subscription, or install required.
 
 **Live app:** https://ahmedfoyez786.github.io/inkcanvas-studio/
+**User guide:** https://ahmedfoyez786.github.io/inkcanvas-studio/guide.html (also via the **User guide** button in the app; PDF version in this repo)
 
 ## Features
 
@@ -20,6 +21,7 @@ An offline-first handwriting, geometry, math, and PDF-annotation canvas for stud
 ```text
 .
 ├── index.html                  # Page markup only
+├── guide.html                  # User guide page
 ├── assets/
 │   ├── css/
 │   │   └── styles.css          # All styles

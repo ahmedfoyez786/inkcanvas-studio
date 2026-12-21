@@ -10738,7 +10738,7 @@
       const VERSION_CACHE_KEY = 'goatnote_latest_release_cache';
       const appVersionBadge = document.getElementById('appVersionBadge');
       let latestReleaseInfo = {
-        version: 'v1.4.0',
+        version: 'v1.5.0',
         date: 'Dec 19, 2026',
         details: []
       };
@@ -10785,7 +10785,7 @@
         const cachedRaw = localStorage.getItem(VERSION_CACHE_KEY);
         if (cachedRaw) {
           const cached = JSON.parse(cachedRaw);
-          if (cached && cached.version) {
+          if (cached && cached.version && /^v\d+\.\d+(\.\d+)?$/i.test(String(cached.version).trim())) {
             latestReleaseInfo = cached;
             applyVersionBadgeLabel(cached.version);
           }
@@ -10811,6 +10811,9 @@
           const rawMsg = (latest.commit && latest.commit.message ? String(latest.commit.message) : 'Update').trim();
           const msgLines = rawMsg.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
           const headline = msgLines[0] || 'Update';
+          // Only version commits (e.g. "v1.4.1") drive the badge / What's New.
+          // Other commits (docs, guide uploads) must not replace the version label.
+          if (!/^v\d+\.\d+(\.\d+)?$/i.test(headline)) return;
           const detailLines = msgLines.slice(1).map(l => l.replace(/^[-*•]\s*/, '')).filter(Boolean);
 
           const rawDate = latest.commit && latest.commit.author && latest.commit.author.date;

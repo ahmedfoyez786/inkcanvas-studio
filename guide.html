@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Complete user guide for InkCanvas Studio — every tool explained, shortcuts, saving and backup." />
+<title>InkCanvas Studio — User Guide</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=2" />
+<style>
+  :root{--bg:#0b1120;--panel:#111c30;--panel2:#16243d;--text:#e5eefc;--muted:#9db2d0;--accent:#38bdf8;--border:rgba(125,211,252,.18)}
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+  header{position:sticky;top:0;background:rgba(11,17,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;z-index:5}
+  .brand{font-weight:700}.brand span{color:var(--accent)} .brand img{width:26px;height:26px;vertical-align:-7px;margin-right:8px}
+  a{color:var(--accent)} .btn{background:var(--accent);color:#06283d;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:10px;white-space:nowrap}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--border)}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px;display:grid;grid-template-columns:230px 1fr;gap:34px}
+  nav{position:sticky;top:130px;align-self:start;font-size:14px} nav a{display:block;color:var(--muted);text-decoration:none;padding:4px 0} nav a:hover{color:var(--accent)}
+  h1{font-size:34px;line-height:1.2;margin:6px 0 10px} h2{margin:42px 0 10px;padding-top:8px;border-top:1px solid var(--border);font-size:24px} h3{margin:24px 0 6px;font-size:18px}
+  p,li{color:#d6e2f5}.muted{color:var(--muted)}.lead{font-size:18px;color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:16px 0}
+  .warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.grid .card{margin:0}
+  kbd{background:var(--panel2);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit;font-size:.92em;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted)}
+  code{background:var(--panel2);padding:1px 6px;border-radius:6px}
+  #guideSearch{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:16px;margin:14px 0 4px}
+  #noResults{display:none;color:var(--muted)}
+  footer{border-top:1px solid var(--border);padding:22px 20px;text-align:center;color:var(--muted);font-size:14px}
+  @media(max-width:820px){.wrap{grid-template-columns:1fr}nav{position:static;display:flex;flex-wrap:wrap;gap:4px 14px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="assets/img/favicon.svg?v=2" alt="" />Ink<span>Canvas</span> Studio — User Guide</div>
+  <div><a class="btn ghost" href="InkCanvas%20Studio%20Quick%20Start%20Guide.pdf" target="_blank" rel="noopener">Download PDF</a> <a class="btn" href="./">Open the app</a></div>
+</header>
+<div class="wrap">
+<nav aria-label="Guide contents">
+  <a href="#quick-start">Quick start</a><a href="#screen">The screen</a><a href="#notes">Notes &amp; modes</a>
+  <a href="#drawing">Drawing tools</a><a href="#selection">Selecting &amp; editing</a><a href="#geometry">Geometry tools</a>
+  <a href="#content">Text, math, graphs, images</a><a href="#pdf">PDFs</a><a href="#saving">Saving &amp; backup</a>
+  <a href="#phone">Phone &amp; tablet</a><a href="#shortcuts">Keyboard shortcuts</a><a href="#troubleshooting">Troubleshooting</a><a href="#privacy">Privacy</a>
+</nav>
+<main id="guideMain">
+  <h1>Welcome to InkCanvas Studio</h1>
+  <p class="lead">A handwriting, geometry, math, and PDF-annotation canvas that runs in your browser. No account, no install. Your notes stay on your device.</p>
+  <input id="guideSearch" type="search" placeholder="Search the guide… try “compass”, “backup”, “shortcut”" aria-label="Search the guide" />
+  <p id="noResults">No section matches that search. Clear the search to see the full guide.</p>
+
+  <h2 id="quick-start">Quick start (2 minutes)</h2>
+  <ol>
+    <li>Open the <strong>Explorer</strong> (sidebar icon, top-left) and tap <strong>+ New Note</strong>. Give it a title and choose <strong>Infinite Mode</strong> (endless canvas) or <strong>Page Mode</strong> (fixed pages like A4).</li>
+    <li>Pick a <strong>pen</strong> in the top toolbar and draw with your finger, stylus, or mouse. Tap a pen again to change its color and thickness; tap <strong>+</strong> to create your own pen.</li>
+    <li>Use the <strong>eraser</strong> to remove ink, <strong>undo/redo</strong> for mistakes, and the <strong>zoom controls</strong> (bottom-right). Use the <strong>hand (pan) tool</strong> to move around a large canvas.</li>
+    <li>Add content with the <strong>T</strong> (text), <strong>∑</strong> (LaTeX), image, and graph tools. Geometry tools are in the second toolbar row.</li>
+    <li>Your work saves automatically in this browser. To share or print, use the <strong>export button</strong> (top-right) to save a PDF.</li>
+  </ol>
+  <div class="card warn"><strong>Important:</strong> notes are stored in the browser on this device. If you clear the browser’s site data, notes stored there are deleted. For anything important, export a backup (see <a href="#saving">Saving &amp; backup</a>) or use a local folder on desktop.</div>
+
+  <h2 id="screen">The screen — what every area does</h2>
+  <div class="grid">
+    <div class="card"><strong>Top-left</strong><br>Explorer toggle, note mode badge (Infinite/Page), version badge (tap for What’s New), and this User guide button.</div>
+    <div class="card"><strong>Top toolbar</strong><br>Select, lasso, node edit, pan, pens, highlighter, laser pointer, eraser, paint bucket, text, LaTeX, image, undo/redo.</div>
+    <div class="card"><strong>Top-right</strong><br>Page borders (infinite mode), theme, stylus pressure, palm rejection, and export PDF.</div>
+    <div class="card"><strong>Geometry row</strong><br>Line, arrow, shapes, polygon, ruler, compass, CAD dimensions, quick trim, graph, snapping options.</div>
+    <div class="card"><strong>Explorer</strong><br>Your notes and folders, + New Note, Open PDF, and storage/folder settings.</div>
+    <div class="card"><strong>Bottom-right</strong><br>Zoom out, percentage, zoom in, and Reset view.</div>
+  </div>
+  <p class="muted">Tip: on a computer, hover any icon to see its name and shortcut.</p>
+
+  <h2 id="notes">Notes &amp; modes</h2>
+  <h3>Creating a note</h3>
+  <p>In the Explorer, tap <strong>+ New Note</strong>, enter a title, then choose a mode:</p>
+  <ul>
+    <li><strong>Infinite Mode</strong> — one boundless canvas. Pan and zoom freely. Best for brainstorming, teaching, and large diagrams. Optionally show A4 page-border lines to plan PDF export.</li>
+    <li><strong>Page Mode</strong> — fixed pages: A4 portrait/landscape, US Letter, 16:9 or 4:3 slides, or a custom pixel size. Choose dark or white paper, or repeat a single-page PDF/image as a template background on every page.</li>
+  </ul>
+  <h3>Organizing &amp; themes</h3>
+  <p>Use folders in the Explorer to group notes by subject or class. Rename notes/folders from the Explorer; deleting a note asks for confirmation first. The theme button (top-right) switches between Midnight Dark, Obsidian AMOLED, Nordic Slate, Warm Charcoal, Clean Light, and Naval Blueprint.</p>
+
+  <h2 id="drawing">Drawing tools</h2>
+  <ul>
+    <li><strong>Pens</strong> — tap to draw; tap again to edit color/thickness or delete. <strong>+</strong> creates a new pen. Stylus pressure changes line width (toggle top-right).</li>
+    <li><strong>Highlighter</strong> — translucent marker; tap again for color, opacity, size.</li>
+    <li><strong>Laser pointer</strong> — fading trail for presenting. It does not save ink.</li>
+    <li><strong>Eraser</strong> (<kbd>E</kbd>) — tap again: <em>By Size</em> erases part of a stroke; <em>Whole Stroke</em> removes a tapped stroke entirely.</li>
+    <li><strong>Paint bucket</strong> (<kbd>G</kbd>) — fill closed shapes; tap again for color, opacity, solid/hatching.</li>
+    <li><strong>Palm rejection</strong> (pen icon, top-right) — ignores touch drawing so only stylus/mouse draws. Turn on when resting your hand on the screen; turn off to draw with a finger.</li>
+    <li><strong>Pan</strong> (<kbd>H</kbd> or hold <kbd>Space</kbd> + drag) and <strong>zoom</strong> controls (bottom-right, Reset if lost).</li>
+    <li><strong>Undo / redo</strong> — <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd>.</li>
+  </ul>
+
+  <h2 id="selection">Selecting &amp; editing</h2>
+  <ul>
+    <li><strong>Select</strong> (<kbd>V</kbd>) — click an item, or drag a box around several.</li>
+    <li><strong>Lasso</strong> — draw a freehand loop around items.</li>
+    <li><strong>Node / endpoint edit</strong> — drag vertices/endpoints to reshape lines and shapes; box-select to move overlapping endpoints together. Endpoints snap to nearby geometry.</li>
+  </ul>
+  <p>Selected items get a bar for color, size, font, opacity, rotate 15°, and delete. Right-click gives cut, copy, paste, duplicate, select all, lock, delete, and layer order (bring forward/to front, send backward/to back). There is no separate layers panel — order is controlled per item. Locked items can’t be moved accidentally.</p>
+
+  <h2 id="geometry">Geometry tools</h2>
+  <ul>
+    <li><strong>Line / Arrow</strong> — drag; hold <kbd>Shift</kbd> to snap angle to 15°. Arrow styles: one-sided, double-sided, middle-arrowhead.</li>
+    <li><strong>Rectangle</strong> (<kbd>Shift</kbd> = square), <strong>Circle</strong> (drag from center), <strong>Ellipse</strong> (<kbd>Shift</kbd> = circle), <strong>Triangle</strong> (<kbd>Shift</kbd> = equilateral), <strong>Polygon</strong> (drag from center; sides 3–16 in the <strong>N</strong> box).</li>
+    <li><strong>Ruler</strong> — cm/mm ruler snapping to endpoints/intersections. Type exact angle (−180° to 180°) and length (cm); lock either so it only changes by typing.</li>
+    <li><strong>Compass</strong> — drag the red pin to place the center, blue tip to set radius (snaps), green top to draw the arc/circle.</li>
+    <li><strong>CAD dimensions</strong> — <em>Length:</em> drag between two points. <em>Radius:</em> drag center to edge. <em>Angle:</em> click vertex, then a point on each ray. All snap to endpoints and strokes.</li>
+    <li><strong>Quick Trim</strong> — click or drag across a segment to trim it between intersections.</li>
+    <li><strong>Snapping</strong> (magnet icon) — toggle endpoints, intersections, centers, stroke edges, or all.</li>
+  </ul>
+
+  <h2 id="content">Text, math, graphs &amp; images</h2>
+  <ul>
+    <li><strong>Text box</strong> (<kbd>T</kbd>) — tap, type, choose font/size/color, Done. <kbd>Ctrl+Enter</kbd> finishes.</li>
+    <li><strong>LaTeX</strong> (<kbd>M</kbd>, ∑) — type e.g. <code>\frac{a}{b}</code>, set size/color, confirm ✓. Needs internet the first time (MathJax).</li>
+    <li><strong>Graph</strong> — functions/equations one per line (e.g. <code>y = x^2</code>) and/or points (<code>x, y</code> per line). Thickness, color, card style, grid; scroll preview to zoom, drag to pan, drag an axis to change aspect ratio. Then Insert Graph.</li>
+    <li><strong>Image</strong> — from file, or paste with <kbd>Ctrl+V</kbd> on desktop. Select to move/resize.</li>
+  </ul>
+
+  <h2 id="pdf">PDFs</h2>
+  <p><strong>Annotate:</strong> Explorer → <strong>Open PDF</strong>, choose a multi-page PDF, draw/highlight/write over each page. Needs internet the first time (PDF.js).</p>
+  <p><strong>Export:</strong> export button (top-right). Page notes export page by page. Infinite canvas: <strong>Entire Canvas</strong> (one continuous PDF page) or <strong>Split by Page Borders</strong> (A4 slices).</p>
+
+  <h2 id="saving">Saving &amp; backup</h2>
+  <p>Notes save automatically (“Saving…” indicator). Three storage choices:</p>
+  <ol>
+    <li><strong>Browser storage (default)</strong> — this browser, this device (IndexedDB). Clearing site data deletes them; they don’t move devices by themselves.</li>
+    <li><strong>Local folder (desktop Chrome/Edge)</strong> — Explorer → storage settings → choose a folder; notes become <code>.goatnote</code> files on disk, remembered across sessions. Mobile browsers don’t support folder access.</li>
+    <li><strong>Backup files (all devices)</strong> — Export Current/All Notes saves a portable <code>.goatnote</code>/<code>.json</code> file for Files/iCloud/Google Drive; Import Backup brings it back. Legacy <code>.inknote</code>/<code>.json</code> also import.</li>
+  </ol>
+  <div class="card warn"><strong>Before clearing browser data, switching browsers, or changing phones:</strong> export all notes first, then import on the new setup.</div>
+
+  <h2 id="phone">Phone &amp; tablet</h2>
+  <ul>
+    <li>Tools sit in <strong>two rows that scroll sideways</strong> — swipe to reveal more; a half-visible icon means “scroll for more.”</li>
+    <li>Explorer slides over the canvas and starts closed on small screens; open it top-left.</li>
+    <li>Landscape gives more drawing width; toolbars shrink for canvas height.</li>
+    <li>Folder sync needs desktop Chrome/Edge; on phone use Export/Import backups.</li>
+    <li>Old icon/layout after an update? Close the tab and reopen the link. <strong>Don’t clear site data</strong> — it can delete browser-stored notes.</li>
+  </ul>
+
+  <h2 id="shortcuts">Keyboard shortcuts (desktop)</h2>
+  <table>
+    <tr><th>Key</th><th>Action</th><th>Key</th><th>Action</th></tr>
+    <tr><td><kbd>V</kbd></td><td>Select / box select</td><td><kbd>E</kbd></td><td>Eraser</td></tr>
+    <tr><td><kbd>H</kbd> / <kbd>Space</kbd>+drag</td><td>Pan canvas</td><td><kbd>G</kbd></td><td>Paint bucket</td></tr>
+    <tr><td><kbd>T</kbd></td><td>Text box</td><td><kbd>M</kbd></td><td>LaTeX equation</td></tr>
+    <tr><td><kbd>B</kbd></td><td>Toggle Explorer</td><td><kbd>Esc</kbd></td><td>Close popups / deselect</td></tr>
+    <tr><td><kbd>Ctrl+Z</kbd></td><td>Undo</td><td><kbd>Ctrl+Y</kbd> / <kbd>Ctrl+Shift+Z</kbd></td><td>Redo</td></tr>
+    <tr><td><kbd>Ctrl+C</kbd>/<kbd>X</kbd>/<kbd>V</kbd></td><td>Copy / cut / paste</td><td><kbd>Ctrl+D</kbd></td><td>Duplicate</td></tr>
+    <tr><td><kbd>Ctrl+A</kbd></td><td>Select all</td><td><kbd>Del</kbd></td><td>Delete selection</td></tr>
+    <tr><td><kbd>Ctrl+]</kbd>/<kbd>Ctrl+[</kbd></td><td>Bring forward / send backward</td><td><kbd>Ctrl+Shift+]</kbd>/<kbd>[</kbd></td><td>To front / to back</td></tr>
+    <tr><td>Numpad <kbd>1</kbd>–<kbd>9</kbd>,<kbd>0</kbd></td><td>Pen 1–10</td><td>Hold <kbd>Shift</kbd></td><td>Snap angle/shape</td></tr>
+  </table>
+  <p class="muted">On Mac, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd> where supported.</p>
+
+  <h2 id="troubleshooting">Troubleshooting</h2>
+  <ul>
+    <li><strong>Can’t find a tool on phone:</strong> swipe toolbar rows sideways; geometry is row two.</li>
+    <li><strong>Hand draws while using stylus:</strong> turn on palm rejection (top-right).</li>
+    <li><strong>Touch drawing doesn’t respond:</strong> palm rejection is on — turn it off for finger drawing.</li>
+    <li><strong>PDF/equation won’t load:</strong> check internet and reload; core drawing works offline.</li>
+    <li><strong>Notes missing:</strong> same browser/address? Reconnect saved folder, or import latest backup.</li>
+    <li><strong>Canvas looks empty:</strong> tap Reset by the zoom controls.</li>
+    <li><strong>Old logo/layout:</strong> close tab, reopen link; don’t clear site data.</li>
+  </ul>
+
+  <h2 id="privacy">Privacy</h2>
+  <p>Notes stay in your browser or chosen folder — no account, nothing uploaded. Only network requests: PDF.js/MathJax libraries and a GitHub update check.</p>
+  <p class="muted">Created and maintained by Foyez Ahmed. Problems or suggestions: <a href="https://github.com/ahmedfoyez786/inkcanvas-studio">GitHub</a>.</p>
+</main>
+</div>
+<footer>InkCanvas Studio — handwriting, geometry, math &amp; PDF annotation in your browser.</footer>
+<script>
+(function(){
+  var input=document.getElementById('guideSearch'), main=document.getElementById('guideMain'), none=document.getElementById('noResults');
+  if(!input||!main) return;
+  input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase(), kids=Array.prototype.slice.call(main.children), show=true, any=false, section=[];
+    function flush(){ var hit=!q||section.some(function(el){return el.textContent.toLowerCase().indexOf(q)>-1;});
+      section.forEach(function(el){ if(el!==input&&el!==none) el.style.display=hit?'':'none'; }); if(hit&&section.length) any=true; section=[]; }
+    kids.forEach(function(el){ if(el.tagName==='H2'){ flush(); } section.push(el); }); flush();
+    none.style.display=q&&!any?'block':'none';
+  });
+})();
+</script>
+</body>
+</html>
