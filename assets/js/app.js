@@ -10738,7 +10738,7 @@
       const VERSION_CACHE_KEY = 'goatnote_latest_release_cache';
       const appVersionBadge = document.getElementById('appVersionBadge');
       let latestReleaseInfo = {
-        version: 'v1.5.0',
+        version: 'v1.5.1',
         date: 'Dec 19, 2026',
         details: []
       };
